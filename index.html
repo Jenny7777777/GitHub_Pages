@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Pages 操作手冊｜將 HTML 放上網路</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --white: #ffffff;
+    --border: #e2e0da;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #1f6feb;
+    --accent-bg: #dbeafe;
+    --green: #1a7f37;
+    --green-bg: #dcfce7;
+    --orange: #9a3412;
+    --orange-bg: #ffedd5;
+    --step-num: #1f6feb;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 40px 20px 80px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1f6feb, #58a6ff, #79c0ff);
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .header p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .github-logo {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.08;
+    font-size: 100px;
+    line-height: 1;
+  }
+
+  /* Info boxes */
+  .info-box {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .info-box.blue {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+  }
+  .info-box.green {
+    background: var(--green-bg);
+    border-left: 3px solid #1a7f37;
+  }
+  .info-box.orange {
+    background: var(--orange-bg);
+    border-left: 3px solid #ea580c;
+  }
+  .info-box strong { display: block; margin-bottom: 4px; }
+
+  /* Section */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .step-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .section-header .sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    display: block;
+    margin-top: 1px;
+  }
+  .section-body { padding: 24px 28px; }
+
+  /* Steps inside section */
+  .substep {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+  .substep:last-child { margin-bottom: 0; }
+  .dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .substep-content { flex: 1; }
+  .substep-content strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .substep-content p { font-size: 13.5px; color: #333; }
+
+  /* Code block */
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--code-text);
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+  .code-block .comment { color: #6c7086; }
+  .code-block .url { color: #89dceb; }
+  .code-block .file { color: #a6e3a1; }
+
+  /* URL result box */
+  .url-result {
+    background: #0d1117;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .url-result .icon { font-size: 18px; }
+  .url-result .url-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #58a6ff;
+  }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    background: #f1f0ed;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #333;
+    margin: 0 2px;
+  }
+
+  /* Screenshot hint */
+  .screenshot-hint {
+    background: #f8f7f4;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .screenshot-hint span { font-size: 18px; margin-right: 6px; }
+
+  /* Summary table */
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .summary-table th, .summary-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .summary-table th { font-size: 12px; color: var(--muted); font-weight: 500; background: #f8f7f4; }
+  .summary-table td:first-child { font-weight: 500; color: var(--accent); }
+  .summary-table tr:last-child td { border-bottom: none; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 32px;
+  }
+
+  @media print {
+    body { background: white; padding: 20px; }
+    .header, .section { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="github-logo">⬛</div>
+    <div class="header-badge">操作手冊</div>
+    <h1>將 HTML 檔案放到網路上<br>（用 GitHub Pages）</h1>
+    <p>免費・不需要主機・5 分鐘完成・有公開連結可分享</p>
+  </div>
+
+  <!-- 前言 -->
+  <div class="info-box blue">
+    <strong>📌 什麼是 GitHub Pages？</strong>
+    GitHub Pages 是 GitHub 提供的免費靜態網站服務，只要把你的 HTML 檔案上傳到 GitHub，它就會自動產生一個可以分享的網址，任何人都可以用瀏覽器開啟。
+  </div>
+
+  <div class="info-box green">
+    <strong>✅ 適合這種情況</strong>
+    儀表板、報告頁面、展示用的單頁 HTML、活動頁面等靜態內容，不需要資料庫或後端程式。
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="step-circle">1</div>
+      <div>
+        <h2>申請 GitHub 帳號</h2>
+        <span class="sub">已有帳號可跳過這步</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="substep">
+        <div class="dot">①</div>
+        <div class="substep-content">
+          <strong>前往 GitHub 官網</strong>
+          <div class="code-block"><span class="url">https://github.com</span></div>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">②</div>
+        <div class="substep-content">
+          <strong>點右上角「Sign up」</strong>
+          <p>填入 Email、設定密碼與使用者名稱（之後網址會用到這個名稱）。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">③</div>
+        <div class="substep-content">
+          <strong>驗證 Email 完成註冊</strong>
+          <p>收信點確認連結即可，免費方案就夠用了。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="step-circle">2</div>
+      <div>
+        <h2>建立一個新的 Repository（倉庫）</h2>
+        <span class="sub">可以想成是一個「專案資料夾」</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="substep">
+        <div class="dot">①</div>
+        <div class="substep-content">
+          <strong>點右上角的「+」→「New repository」</strong>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">②</div>
+        <div class="substep-content">
+          <strong>填寫 Repository name</strong>
+          <p>取一個英文名稱，例如 <span class="tag">my-report</span> 或 <span class="tag">dashboard-2026</span>（不能有空格，用 - 取代）。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">③</div>
+        <div class="substep-content">
+          <strong>設定為「Public（公開）」</strong>
+          <p>⚠️ 這步很重要！Private 的 repository 無法免費使用 GitHub Pages。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">④</div>
+        <div class="substep-content">
+          <strong>勾選「Add a README file」</strong>
+          <p>之後點「Create repository」建立。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="step-circle">3</div>
+      <div>
+        <h2>上傳你的 HTML 檔案</h2>
+        <span class="sub">不需要安裝任何軟體，直接在網頁上傳</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="substep">
+        <div class="dot">①</div>
+        <div class="substep-content">
+          <strong>進入你剛建立的 repository 頁面</strong>
+          <p>點「Add file」→「Upload files」</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">②</div>
+        <div class="substep-content">
+          <strong>把 HTML 檔案拖曳進去（或點選上傳）</strong>
+          <p>⚠️ 重要：<strong>主要的 HTML 檔案要命名為 <span class="tag">index.html</span></strong>，這樣網址打開就會直接顯示這份檔案。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">③</div>
+        <div class="substep-content">
+          <strong>點「Commit changes」確認上傳</strong>
+          <p>說明欄可以不填，直接按綠色按鈕即可。</p>
+        </div>
+      </div>
+      <div class="screenshot-hint">
+        <span>📁</span>上傳完後，repository 的檔案列表應該可以看到 <span class="tag">index.html</span> 這個檔案。
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="step-circle">4</div>
+      <div>
+        <h2>開啟 GitHub Pages 功能</h2>
+        <span class="sub">只需要設定一次</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="substep">
+        <div class="dot">①</div>
+        <div class="substep-content">
+          <strong>點 repository 上方的「Settings」</strong>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">②</div>
+        <div class="substep-content">
+          <strong>左側選單找到「Pages」</strong>
+          <p>在「GitHub Pages」這個區塊。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">③</div>
+        <div class="substep-content">
+          <strong>Branch 選「main」→ 資料夾選「/ (root)」→ 點「Save」</strong>
+          <p>這是告訴 GitHub 要從哪個位置發佈網站。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">④</div>
+        <div class="substep-content">
+          <strong>等待約 1～2 分鐘</strong>
+          <p>重新整理 Settings → Pages 頁面，成功後會看到藍色提示出現網址。</p>
+          <div class="url-result">
+            <span class="icon">🌐</span>
+            <span class="url-text">https://<span style="color:#f9e2af">你的帳號名稱</span>.github.io/<span style="color:#a6e3a1">repository名稱</span>/</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="step-circle">5</div>
+      <div>
+        <h2>測試 & 分享連結</h2>
+        <span class="sub">完成！</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="substep">
+        <div class="dot">①</div>
+        <div class="substep-content">
+          <strong>點剛才出現的網址</strong>
+          <p>瀏覽器應該可以正常顯示你的 HTML 頁面。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">②</div>
+        <div class="substep-content">
+          <strong>把這個網址複製給需要的人</strong>
+          <p>對方不需要有 GitHub 帳號，直接用瀏覽器開啟就可以看到。</p>
+        </div>
+      </div>
+      <div class="substep">
+        <div class="dot">③</div>
+        <div class="substep-content">
+          <strong>之後更新怎麼辦？</strong>
+          <p>回到 repository → 點原本的 <span class="tag">index.html</span> → 點右上角鉛筆圖示或重新上傳新版本，GitHub Pages 會自動更新（約 1 分鐘）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 快速查詢表 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="step-circle">📋</div>
+      <div>
+        <h2>重點速查</h2>
+        <span class="sub">忘記步驟時可以對照這裡</span>
+      </div>
+    </div>
+    <div class="section-body" style="padding: 0;">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>費用</td>
+            <td>完全免費（公開的靜態頁面）</td>
+          </tr>
+          <tr>
+            <td>HTML 主檔命名</td>
+            <td>必須叫 <span class="tag">index.html</span></td>
+          </tr>
+          <tr>
+            <td>Repository 權限</td>
+            <td>必須設成 Public（公開）</td>
+          </tr>
+          <tr>
+            <td>網址格式</td>
+            <td>帳號名.github.io/repository名稱/</td>
+          </tr>
+          <tr>
+            <td>更新生效時間</td>
+            <td>上傳後約 1～2 分鐘</td>
+          </tr>
+          <tr>
+            <td>適合的內容</td>
+            <td>HTML 報告、儀表板、展示頁（無後端）</td>
+          </tr>
+          <tr>
+            <td>不適合的內容</td>
+            <td>需要登入系統、需要資料庫的頁面</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 常見問題 -->
+  <div class="info-box orange">
+    <strong>⚠️ 常見問題</strong>
+    <ul style="padding-left: 18px; font-size: 13.5px; line-height: 2;">
+      <li>網址打開是 404？→ 確認檔案名稱是 <span class="tag">index.html</span>，且 Pages 設定已 Save</li>
+      <li>頁面沒有更新？→ 等 1～2 分鐘後重新整理，或清除瀏覽器快取（Ctrl+Shift+R）</li>
+      <li>圖片或CSS沒有顯示？→ 確認圖片也一起上傳到 repository，且路徑正確</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    GitHub Pages 操作手冊 · 免費靜態網站發佈
+  </div>
+
+</div>
+</body>
+</html>
